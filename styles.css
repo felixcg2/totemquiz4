@@ -1,0 +1,273 @@
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:#004272;color:#fff; background-image: url("assets/bg.png");background-position: center center;
+    background-size: contain;
+    background-repeat: repeat;}
+#app{min-height:100%;display:grid;place-items:center;padding:16px}
+
+.screen{display:none;width:100%;max-width:80%;position:relative}
+.screen.active{display:block}
+
+.theme-card{
+  background: radial-gradient(120% 100% at 50% 0%, #004272 0%, #00233d 60%, #001422 100%);
+  border-radius:95px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.06);
+  border:1px solid rgba(86,110,255,.18);
+}
+
+.header-pill{
+    width: 100%;
+    text-align: center;
+    color: #0b0f2a;
+    font-weight: 900;
+    letter-spacing: .5px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+.header-pill.small{width:50%;font-size:14px;padding:8px 10px;}
+
+.hero{display:grid;gap:18px;place-items:center;margin:30px 0 10px;padding: 10px 30px;}
+.bar.meta{display:flex;gap:10px;justify-content:space-between;margin-top:12px;opacity:.9; padding: 10px 30px; }
+
+.question-card{
+  max-width: 85%;
+    margin: 0px auto;
+    margin-top: 22px;
+    border-radius: 18px;
+    padding: 16px;
+    min-height: 160px;
+    display: grid
+;
+    gap: 12px;
+}
+#q-text{font-size: 18px;
+    width: 100%;
+    max-width: 300px;
+    margin: 0px auto;}
+
+.options{display:grid;gap:10px}
+.option{
+  background: #fff;
+    border: 1px solid #004272;
+    color: #004272;
+    border-radius: 15px;
+    padding: 10px;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 700;
+    transition: transform .15s 
+ease, box-shadow .15s 
+ease, border-color .15s 
+ease;
+    box-shadow: 0px 0px 12px 6px rgba(7, 68, 170, 1);
+    -webkit-box-shadow: 0px 0px 12px 6px rgba(7, 68, 170, 1);
+    -moz-box-shadow: 0px 0px 12px 6px rgba(7,68,170,1);
+}
+.option:hover{ transform: translateY(-1px); }
+.option.selected{ background-color: #076707;
+    color: #fff; }
+
+.hud{max-width: 85%;
+    margin: 0px auto;
+    margin-top: 20px;
+    display: grid;
+    gap: 10px;}
+.progress{background:#18224d;border-radius:8px;height:10px;overflow:hidden}
+.progress .bar{height:100%;width:0%;background:#2fb86a;transition:width .3s}
+.status{display:flex;justify-content:space-between;opacity:.9}
+
+.footer-cta{max-width: 85%;
+    text-align: center;
+    margin: 0px auto;
+    margin-top: 20px;}
+
+.result-panel{display:grid;gap:16px;place-items:center;margin:10px 0 0}
+.result-box{
+      width: 100%;
+    min-height: 100px;
+    padding: 40px !important;
+    font-size: 20px;
+    color: #004272 !important;
+    text-align: center;
+}
+.result-title{font-weight:900;letter-spacing:.5px}
+.result-score{font-size:32px;font-weight:800}
+.result-best{opacity:.9}
+.result-actions{
+    text-align: center;
+    max-width: 80%;
+    margin: 0px auto;
+    margin-top: 30px;}
+
+/* Feedback */
+.feedback-panel{    display: grid;
+    gap: 12px;
+    max-width: 100%;
+    margin: 0px auto;
+    margin-top: 25px;}
+.fb-title{text-align:center;font-weight:900}
+.fb-title.good{color:#0ec90e; font-size: 24px;}
+.fb-title.bad{color:#cc3b4a; font-size: 24px;}
+.fb-question{background:#0d1a40;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px}
+.fb-correct{width: 100%;
+    max-width: 80%;
+    margin: 0px auto;
+    display: grid;
+    gap: 8px;
+    background: #101a3e;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 12px;
+    padding: 12px;}
+    .fb-correct-j{
+      width: 100%;
+      max-width: 80%;
+      margin: 0px auto;
+      display: grid;
+      gap: 8px;
+      background: #076707;
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 12px;
+      padding: 12px;
+    }
+.fb-row{ display:flex;gap:8px;justify-content:space-between}
+
+.btn{
+  border:0;border-radius:14px;padding:14px 18px;font-size:16px;
+  font-weight:700;cursor:pointer;transition:.2s transform;
+  width:100%;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:#5ea4ff;color:#0b0f2a;box-shadow:0 6px 0 rgba(11,15,42,.6)}
+.btn.ghost{background:#263260;color:#cfe6ff;border:1px solid #4d67c6}
+
+@media (min-width:480px){ .btn{width:auto} }
+
+
+/* === Totem Portrait Layout & Decorations === */
+:root {
+  --totem-min-h: 100vh;           /* ensures full height on 1080x1920 */
+  --decor-top-h: 168px;           /* reserved area for top image */
+  --decor-bottom-h: 168px;        /* reserved area for bottom image */
+}
+
+/* Make each screen fill the totem and reserve space for decorations */
+.screen{
+  min-height: var(--totem-min-h);
+  padding-top: calc(var(--decor-top-h) + 12px);
+  padding-bottom: calc(var(--decor-bottom-h) + 12px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top and bottom decorative images on every screen */
+.screen::before,
+.screen::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  pointer-events: none; /* avoid blocking taps */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  z-index: 0;
+}
+
+.screen::before{
+  top: -11px;
+  height: var(--decor-top-h);
+  background-image: url("assets/top-image.png");
+}
+
+.screen::after{
+  bottom: -26px;
+  height: var(--decor-bottom-h);
+  background-image: url("assets/bottom-image.png");
+}
+
+/* Stack content above decorations */
+.theme-card, .question-card, .feedback-panel, .result-panel, .hero, .bar, .footer-cta, .hud {
+  position: relative;
+  z-index: 1;
+}
+
+/* Safe-area support for some Android/Chrome builds */
+@supports (padding: max(0px)) {
+  .screen{
+    padding-top: max(calc(var(--decor-top-h) + 12px), env(safe-area-inset-top));
+    padding-bottom: max(calc(var(--decor-bottom-h) + 12px), env(safe-area-inset-bottom));
+  }
+}
+
+
+/* === Brand logo positioning for all screens === */
+.brand-logo{
+  display:block;
+  margin: 0 auto 10px auto;
+  max-width: 150px;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.35));
+  position: relative;
+  z-index: 1;
+}
+
+/* framed label removed (using image-based) */
+.frame{
+  display:inline-block;
+  padding:12px 18px;
+  background: #fff;
+  color:#081028;
+  border-radius:18px;
+  box-shadow:
+    0 0 0 6px #1971ff inset,             /* blue border */
+    0 8px 22px rgba(0,0,0,.35),           /* outer shadow */
+    0 0 24px rgba(25,113,255,.45);        /* blue glow */
+}
+.frame-pill{ font-weight:900; font-size:22px; }
+.frame-question{ font-weight:700; font-size:18px; }
+.frame-result{ font-weight:900; font-size:26px; letter-spacing:.5px; }
+.frame-feedback{ font-weight:900; font-size:20px; }
+
+/* Optional: use the supplied PNG frame instead of pure CSS.
+   Uncomment to use image-based frame. */
+/*
+.frame{
+  padding:16px 22px;
+  background: #fff url("assets/container-quiz.png") center/100% 100% no-repeat;
+  border-radius: 24px;
+  box-shadow: none;
+  border: none;
+}
+*/
+
+
+/* === Image-based frame using container-quiz.png ===
+   This renders a white panel with blue tubular bars extending to the sides.
+   The PNG is stretched to the box size (100% 100%). Adjust padding for inner area.
+*/
+.framed-box{
+      position: relative;
+    display: block;
+    margin: 8px auto;
+    padding: 45px 22px;
+    background: url(assets/container-quiz.png) center / 100% 100% no-repeat;
+    color: #004272;
+}
+
+/* Size variations */
+.framed-quiz{ max-width: 100%; font-weight: 900; font-size: 26px; text-align: center; }
+.framed-question{ font-weight: 700; font-size: 18px; }
+.framed-feedback{ font-weight: 900; font-size: 18px; text-align: center; }
+.framed-result{ font-weight: 900; font-size: 28px; text-align: center; }
+
+/* Ensure content stacking above decorative top/bottom of sections */
+.framed-box{ z-index: 1; }
+
+/* Optional: let bars slightly bleed to container edges (wider than content) */
+.theme-card .framed-quiz{ width: 100%; }
+
+/* Logo at very top of card */
+section .brand-logo{ margin: 6px auto 10px auto; }
+
+/* Cerebro debajo de QUIZ (solo inicio) */
+.cerebro-img{display:block;margin:16px auto 12px auto;width:140px;height:auto;}

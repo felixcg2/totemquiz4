@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+        <title>Quiz del Evento</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <main id="app">
+            <!-- Inicio -->
+            <section id="screen-start" class="screen active theme-card">
+                <img class="brand-logo" src="assets/logo.png" alt="logo" />
+                <div class="header-pill">
+                    <div class="framed-box framed-quiz">PREGUNTAS</div>
+                    <img class="cerebro-img" src="assets/cerebro.png" alt="cerebro" />
+                </div>
+                <div class="hero">
+                    <button id="btn-start" class="btn primary">COMENZAR</button>
+                </div>
+                <div class="bar meta">
+                </div>
+            </section>
+
+            <!-- Juego -->
+            <section id="screen-game" class="screen theme-card">
+                <img class="brand-logo" src="assets/logo.png" alt="logo" />
+                <div class="framed-box framed-quiz">
+                    <h2 id="q-text">
+                        <div class="framed-box framed-question">Pregunta aquí</div>
+                    </h2>
+                </div>
+                <div class="question-card">
+                    <div id="options" class="options"></div>
+                </div>
+                <div class="hud">
+                    <div class="progress"><div id="progress-bar" class="bar"></div></div>
+                    <div class="status"><span id="q-counter">1/9</span><span id="score-box">0 pts</div></div>
+                </div>
+                <div class="footer-cta">
+                    <button id="btn-next-game" class="btn primary" disabled>Siguiente</button>
+                </div>
+                <div class="bottom-dots"></div>
+            </section>
+
+            <!-- Feedback -->
+            <section id="screen-feedback" class="screen theme-card">
+                <img class="brand-logo" src="assets/logo.png" alt="logo" />
+                <div class="feedback-panel">
+                    <div id="fb-title" class="fb-title">
+                        <div class="framed-feedback">Resultado</div>
+                    </div>
+                    <div class="framed-box framed-quiz">
+                        <h2 id="q-text">
+                            <div id="fb-question" class="framed-feedback">Pregunta…</div>
+                        </h2>
+                    </div>
+                    <div class="fb-correct">
+                        <div class="fb-row">
+                            <strong>Tu respuesta:</strong> <span id="fb-your">—
+                        </div>
+                    </div>
+                    <div class="fb-row fb-correct-j">
+                        <strong>Correcta:</strong> <span id="fb-correct">—
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button id="btn-next-feedback" class="btn primary">Continuar</button>
+                </div>
+            </section>
+
+            <!-- Final -->
+            <section id="screen-end" class="screen theme-card">
+                <img class="brand-logo" src="assets/logo.png" alt="logo" />
+                <div class="result-panel">
+                    <div class="result-box framed-box">
+                        <div id="result-title" class="result-title">
+                            <span class="frame frame-result">FELICIDADES!
+                        </div>
+                    </div>
+                    <div id="final-score" class="result-score">0/9</div>
+                </div>
+                <div class="result-actions">
+                    <button id="btn-restart" class="btn primary">Reiniciar</button>
+                </div>
+            </section>
+        </main>
+        <script src="app.js"></script>
+    </body>
+</html>
